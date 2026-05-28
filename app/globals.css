@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: #f4e4bc;
+  --color-paper-dark: #e8d5a3;
+  --color-ink: #3d2e1c;
+  --color-ink-light: #7a6a52;
+  --color-ink-faded: #b5a48b;
+  --color-accent: #c75b4a;
+  --color-accent-soft: #e8a090;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-sketchy: "Indie Flower", "Ma Shan Zheng", cursive;
+}
+
+:root {
+  --background: #faf3e0;
+  --foreground: #3d2e1c;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Hand-drawn sketchy border card */
+.sketchy-box {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  border: 2.5px solid #5c4b37;
+  box-shadow: 3px 4px 0px rgba(61, 46, 28, 0.15);
+  background: #fdf6e3;
+  transition: border-radius 0.3s ease;
+}
+
+.sketchy-box:hover {
+  border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px;
+}
+
+/* Sketchy button base */
+.sketchy-btn {
+  border-radius: 20px 5px 18px 6px / 5px 20px 6px 18px;
+  border: 2px solid #5c4b37;
+  background: #fdf6e3;
+  color: #3d2e1c;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 2px 2px 0px rgba(61, 46, 28, 0.15);
+  font-family: "Indie Flower", "Ma Shan Zheng", cursive;
+}
+
+.sketchy-btn:hover {
+  transform: rotate(-0.5deg) scale(1.02);
+  box-shadow: 3px 3px 0px rgba(61, 46, 28, 0.2);
+}
+
+.sketchy-btn:active {
+  transform: rotate(0.5deg) scale(0.98);
+  box-shadow: 1px 1px 0px rgba(61, 46, 28, 0.15);
+}
+
+/* Tape effect for album cover */
+.tape {
+  position: absolute;
+  background: rgba(255, 255, 200, 0.7);
+  border: 1px solid rgba(180, 160, 120, 0.4);
+  transform: rotate(-3deg);
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+}
+
+/* Wobble animation for sketchy feel */
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(0.3deg);
+  }
+  75% {
+    transform: rotate(-0.3deg);
+  }
+}
+
+.wobble {
+  animation: wobble 0.3s ease-in-out;
+}
+
+/* Vinyl spin animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 8s linear infinite;
+}
+
+.spin.paused {
+  animation-play-state: paused;
+}
+
+/* Pulse for heart */
+@keyframes pulse-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+.heart-beat {
+  animation: pulse-beat 0.4s ease-in-out;
+}
+
+/* Lyric highlight transition */
+.lyric-line {
+  transition: all 0.5s ease;
+}
+
+/* Scrollbar styling */
+.lyric-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lyric-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lyric-scroll::-webkit-scrollbar-thumb {
+  background: #c5b898;
+  border-radius: 4px;
+}
+
+/* Safe area for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* DJ typing effect */
+@keyframes typing-dots {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-dots 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
